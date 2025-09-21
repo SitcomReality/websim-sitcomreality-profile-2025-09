@@ -111,11 +111,6 @@ export class UIComponents {
         if (featuredProjects.length === 0) return null;
 
         const featuredHTML = `
-            <div class="featured-header">
-                <div class="featured-icon">✨</div>
-                <h2 class="featured-title">Featured Curiosities</h2>
-                <div class="featured-subtitle">Hand-picked digital oddities from the multiverse</div>
-            </div>
             <div class="featured-grid">
                 ${featuredProjects.map(project => this.createFeaturedCard(project)).join('')}
             </div>
