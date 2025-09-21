@@ -45,26 +45,11 @@ class SitcomRealityProfile {
         const followBtn = document.getElementById('follow-btn');
         if (!followBtn) return;
 
-        // Check if user is already following
-        this.checkIfFollowing(username).then(isFollowing => {
-            if (isFollowing) {
-                followBtn.classList.add('following');
-                followBtn.querySelector('.follow-text').textContent = 'Following';
-            }
-        });
-
-        followBtn.addEventListener('click', async () => {
-            const isFollowing = followBtn.classList.contains('following');
-            
-            if (isFollowing) {
-                await this.unfollowUser(username);
-                followBtn.classList.remove('following');
-                followBtn.querySelector('.follow-text').textContent = 'Follow';
-            } else {
-                await this.followUser(username);
-                followBtn.classList.add('following');
-                followBtn.querySelector('.follow-text').textContent = 'Following';
-            }
+        followBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
     }
 
