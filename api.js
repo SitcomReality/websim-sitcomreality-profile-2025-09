@@ -70,35 +70,26 @@ export class WebsimAPI {
     }
 
     normalizeProject(item) {
-        const src = item.site || item.project || item;
-        const id = src.id || src.site_id || src.project_id;
+        const src = item.project || item;
+        const id = src.id || item.id;
         
-        let description = src.meta?.description || src.description || src.desc || src.summary || item.description || src.prompt || '';
-        if (typeof description === 'object' && description !== null) {
-            description = description.text || description.rendered || description.content || JSON.stringify(description);
-        }
-
-        const extractNumber = v => {
-            if (v == null) return 0;
-            if (typeof v === 'object') return Number(v.total ?? v.count ?? v.value ?? 0) || 0;
-            return Number(v) || 0;
-        };
-
-        const metrics = src.metrics || item.metrics || {};
+        const description = src.description || '';
+        const stats = src.stats || {};
         
-        const likes = extractNumber(src.likes ?? src.like_count ?? src.hearts ?? item.likes ?? metrics.likes);
-        const views = extractNumber(src.views ?? src.view_count ?? src.impressions ?? item.views ?? metrics.views);
-        const comments = extractNumber(src.comments ?? src.comment_count ?? item.comments ?? metrics.comments);
+        const likes = stats.likes || 0;
+        const views = stats.views || 0;
+        const comments = stats.comments || 0;
 
         return {
             id,
-            title: src.title || src.name || '',
+            title: src.title || '',
             description,
             likes: Number(likes) || 0,
             views: Number(views) || 0,
             comments: Number(comments) || 0,
-            created_at: src.created_at || src.createdAt || src.created || null,
-            thumbnail: id ? `https://images.websim.com/v1/site/${id}/600` : null
+            created_at: src.created_at || null,
+            thumbnail: item.project_revision?.current_screenshot_url || 
+                      (id ? `https://images.websim.com/v1/site/${id}/600` : null)
         };
     }
 }

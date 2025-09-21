@@ -7,27 +7,50 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Cal+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/base/styles.css">
-    <link rel="stylesheet" href="styles/layout/layout.css">
-    <link rel="stylesheet" href="styles/components/filter-controls.css">
-    <link rel="stylesheet" href="styles/components/project-cards.css">
-    <link rel="stylesheet" href="styles/components/featured-cards.css">
-    <link rel="stylesheet" href="styles/components/loading.css">
-    <link rel="stylesheet" href="styles/responsive/responsive.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
     <div class="cosmic-background"></div>
     
+    <header class="profile-header">
+        <div class="profile-avatar-container">
+            <img src="https://images.websim.com/avatar/SitcomReality" alt="SitcomReality" class="profile-avatar">
+            <div class="reality-distortion"></div>
+        </div>
+        
+        <div class="profile-info">
+            <h1 class="profile-name">SitcomReality</h1>
+            <p class="profile-tagline">Curator of Digital Absurdities & Reluctant Chronicler of Modern Farce</p>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="follower-count">—</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="project-count">—</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="total-likes">—</span>
+                    <span class="stat-label">Total Likes</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
     <nav class="project-controls">
         <div class="tag-filters" id="tag-filters">
-            <button class="tag-btn active" data-tag="all">All</button>
+            <button class="tag-btn active" data-tag="all">All Curiosities</button>
+            <button class="tag-btn" data-tag="featured">Featured</button>
             <button class="tag-btn" data-tag="Game">Games</button>
             <button class="tag-btn" data-tag="Tool">Tools</button>
-            <button class="tag-btn" data-tag="Visual">Visual</button>
             <button class="tag-btn" data-tag="Info">Info</button>
             <button class="tag-btn" data-tag="Audio">Audio</button>
+            <button class="tag-btn" data-tag="Visual">Visual</button>
             <button class="tag-btn" data-tag="Experiment">Experiments</button>
-            <button class="more-tags-btn" id="more-tags-btn">More ▼</button>
         </div>
         
         <div class="view-controls">
@@ -36,13 +59,14 @@
         </div>
     </nav>
 
-    <header class="profile-header">
-        <div class="profile-info">
-            <img src="sitcomreality.png" alt="SitcomReality" class="profile-title-image">
-        </div>
-    </header>
-
     <main class="projects-container">
+        <a href="https://websim.com/@SitcomReality/projects" target="_blank" class="carnival-banner-link">
+            <div class="carnival-banner" id="carnival-banner">
+                <h2>Step Right Up! Witness Digital Wonders!</h2>
+                <p>Behold the cure to diseases you didn't know you had!</p>
+            </div>
+        </a>
+        
         <div class="projects-grid" id="projects-grid">
             <!-- Projects will be dynamically loaded here -->
         </div>
@@ -54,10 +78,7 @@
     </main>
 
     <footer class="site-footer">
-        <img src="sitcomreality.png" alt="SitcomReality" class="footer-logo">
-        <button class="follow-btn" id="follow-btn">
-            <span class="follow-text">↑ Top</span>
-        </button>
+        <p>"Reality is stranger than fiction, and twice as poorly written."</p>
     </footer>
 
     <script type="module" src="api.js"></script>
