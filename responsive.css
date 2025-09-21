@@ -89,7 +89,7 @@
     }
     
     .profile-header {
-        padding: 3rem;
+        padding: 1rem;
     }
     
     .projects-container {
@@ -116,4 +116,3 @@
 .projects-grid.gallery-view .project-card {
     display: block;
 }
-
