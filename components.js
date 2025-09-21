@@ -39,16 +39,7 @@ export class UIComponents {
             </div>
         `;
 
-        card.addEventListener('click', () => {
-            window.open(`https://websim.com/p/${project.id}`, '_blank');
-        });
-
-        card.addEventListener('auxclick', (e) => {
-            if (e.button === 1) { // Middle click
-                e.preventDefault();
-                window.open(`https://websim.com/p/${project.id}`, '_blank');
-            }
-        });
+        card.innerHTML += `<a class="card-link" href="https://websim.com/p/${project.id}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}"></a>`;
 
         return card;
     }
@@ -82,16 +73,7 @@ export class UIComponents {
             </div>
         `;
 
-        item.addEventListener('click', () => {
-            window.open(`https://websim.com/p/${project.id}`, '_blank');
-        });
-
-        item.addEventListener('auxclick', (e) => {
-            if (e.button === 1) { // Middle click
-                e.preventDefault();
-                window.open(`https://websim.com/p/${project.id}`, '_blank');
-            }
-        });
+        item.innerHTML += `<a class="card-link" href="https://websim.com/p/${project.id}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}"></a>`;
 
         return item;
     }
@@ -132,20 +114,6 @@ export class UIComponents {
         
         featuredSection.innerHTML = featuredHTML;
 
-        // Add click handlers for featured cards
-        featuredSection.querySelectorAll('.featured-card').forEach(card => {
-            const projectId = card.dataset.projectId;
-            card.addEventListener('click', () => {
-                window.open(`https://websim.com/p/${projectId}`, '_blank');
-            });
-            card.addEventListener('auxclick', (e) => {
-                if (e.button === 1) { // Middle click
-                    e.preventDefault();
-                    window.open(`https://websim.com/p/${projectId}`, '_blank');
-                }
-            });
-        });
-        
         return featuredSection;
     }
 
@@ -166,6 +134,7 @@ export class UIComponents {
                         <span class="featured-stat">👁 ${project.views || 0}</span>
                     </div>
                 </div>
+                <a class="card-link" href="https://websim.com/p/${project.id}" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}"></a>
                 <div class="featured-glow"></div>
             </div>
         `;
