@@ -13,8 +13,8 @@ export class WebsimAPI {
         }
     }
 
-    async getUserProjects(username, limit = 50) {
-        const cacheKey = `user-projects-${username}`;
+    async getUserProjects(username, limit = 50, offset = 0) {
+        const cacheKey = `user-projects-${username}-${offset}-${limit}`;
         
         if (this.cache.has(cacheKey)) {
             const cached = this.cache.get(cacheKey);
@@ -24,15 +24,19 @@ export class WebsimAPI {
         }
 
         try {
-            const response = await fetch(`/api/v1/users/${username}/projects?limit=${limit}`);
+            const response = await fetch(`/api/v1/users/${username}/projects?limit=${limit}&offset=${offset}`);
             const data = await response.json();
             const raw = data.projects?.data || data.data || data.projects || [];
             const normalized = raw.map(p => this.normalizeProject(p)).filter(p => p.id);
+            
+            // Check if there are more projects
+            const hasMore = raw.length === limit;
+            
             this.cache.set(cacheKey, { data: normalized, timestamp: Date.now() });
-            return normalized;
+            return { projects: normalized, hasMore };
         } catch (error) {
             console.error('Error fetching user projects:', error);
-            return [];
+            return { projects: [], hasMore: false };
         }
     }
 

@@ -11,6 +11,10 @@ class SitcomRealityProfile {
         this.currentView = 'gallery';
         this.currentTag = 'all';
         this.projects = [];
+        this.currentOffset = 0;
+        this.limit = 12;
+        this.hasMore = true;
+        this.isLoadingMore = false;
         
         this.init();
     }
@@ -36,17 +40,48 @@ class SitcomRealityProfile {
         }
     }
 
-    async loadProjects() {
+    async loadProjects(loadMore = false) {
+        if (this.isLoadingMore) return;
+
         try {
             const user = await this.api.getUser();
             if (!user) return;
 
-            const apiProjects = await this.api.getUserProjects(user.username);
-            this.projects = this.projectManager.mergeWithAPIData(apiProjects);
+            if (loadMore) {
+                this.isLoadingMore = true;
+                this.showLoadMoreLoading();
+            }
+
+            const { projects: apiProjects, hasMore } = await this.api.getUserProjects(
+                user.username, 
+                this.limit, 
+                this.currentOffset
+            );
+
+            const newProjects = this.projectManager.mergeWithAPIData(apiProjects);
+            
+            if (loadMore) {
+                this.projects = [...this.projects, ...newProjects];
+                this.currentOffset += newProjects.length;
+            } else {
+                this.projects = newProjects;
+                this.currentOffset = newProjects.length;
+            }
+            
+            this.hasMore = hasMore;
             this.renderProjects();
+            
+            if (loadMore) {
+                this.isLoadingMore = false;
+                this.hideLoadMoreLoading();
+            }
         } catch (error) {
             console.error('Error loading projects:', error);
             this.showError('Failed to load projects');
+            if (loadMore) {
+                this.isLoadingMore = false;
+                this.hideLoadMoreLoading();
+            }
         }
     }
 
@@ -64,11 +99,6 @@ class SitcomRealityProfile {
             return;
         }
 
-        // Show featured projects prominently if on 'all' or 'featured' view
-        if (this.currentTag === 'all' || this.currentTag === 'featured') {
-            this.updateCarnivelBanner(filteredProjects);
-        }
-
         const elements = filteredProjects.map(project => {
             const element = UIComponents.createProjectCard(project, this.currentView);
             this.animations.observeElement(element);
@@ -77,6 +107,47 @@ class SitcomRealityProfile {
 
         elements.forEach(element => grid.appendChild(element));
         this.animations.staggerAnimation(elements, 50);
+
+        // Add load more button if there are more projects
+        if (this.hasMore && filteredProjects.length > 0) {
+            this.addLoadMoreButton();
+        }
+    }
+
+    addLoadMoreButton() {
+        const grid = document.getElementById('projects-grid');
+        const loadMoreBtn = document.createElement('div');
+        loadMoreBtn.className = 'load-more-container';
+        loadMoreBtn.innerHTML = `
+            <button class="load-more-btn" id="load-more-btn">
+                <span class="load-more-text">Load More Curiosities</span>
+                <div class="load-more-spinner" style="display: none;"></div>
+            </button>
+        `;
+        
+        loadMoreBtn.querySelector('#load-more-btn').addEventListener('click', () => {
+            this.loadProjects(true);
+        });
+        
+        grid.appendChild(loadMoreBtn);
+    }
+
+    showLoadMoreLoading() {
+        const btn = document.getElementById('load-more-btn');
+        if (btn) {
+            btn.querySelector('.load-more-text').style.display = 'none';
+            btn.querySelector('.load-more-spinner').style.display = 'block';
+            btn.disabled = true;
+        }
+    }
+
+    hideLoadMoreLoading() {
+        const btn = document.getElementById('load-more-btn');
+        if (btn) {
+            btn.querySelector('.load-more-text').style.display = 'block';
+            btn.querySelector('.load-more-spinner').style.display = 'none';
+            btn.disabled = false;
+        }
     }
 
     updateCarnivelBanner(projects) {
