@@ -232,6 +232,13 @@ body {
     margin-bottom: 4rem;
 }
 
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    min-height: 400px;
+}
+
 .carnival-banner-link {
     text-decoration: none;
     color: inherit;
@@ -283,13 +290,6 @@ body {
     font-size: 1.2rem;
     color: var(--text-primary);
     font-style: italic;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    min-height: 400px;
 }
 
 .loading-state {
