@@ -1,5 +1,3 @@
-
-```javascript
 export class WebsimAPI {
     constructor() {
         this.cache = new Map();
