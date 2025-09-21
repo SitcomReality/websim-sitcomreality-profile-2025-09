@@ -27,6 +27,12 @@ export class WebsimAPI {
             const response = await fetch(`/api/v1/users/${username}/projects?limit=${limit}`);
             const data = await response.json();
             const raw = data.projects?.data || data.data || data.projects || [];
+            
+            // Log the first project to inspect the structure
+            if (raw.length > 0) {
+                console.log('First project object:', JSON.stringify(raw[0], null, 2));
+            }
+            
             const normalized = raw.map(p => this.normalizeProject(p)).filter(p => p.id);
             this.cache.set(cacheKey, { data: normalized, timestamp: Date.now() });
             return normalized;
