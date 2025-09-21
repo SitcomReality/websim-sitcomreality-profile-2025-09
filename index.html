@@ -18,16 +18,6 @@
 <body>
     <div class="cosmic-background"></div>
     
-    <header class="profile-header">
-        <div class="profile-info">
-            <img src="sitcomreality.png" alt="SitcomReality" class="profile-title-image">
-            
-            <button class="follow-btn" id="follow-btn">
-                <span class="follow-text">Follow</span>
-            </button>
-        </div>
-    </header>
-
     <nav class="project-controls">
         <div class="tag-filters" id="tag-filters">
             <button class="tag-btn active" data-tag="all">All</button>
@@ -46,6 +36,12 @@
         </div>
     </nav>
 
+    <header class="profile-header">
+        <div class="profile-info">
+            <img src="sitcomreality.png" alt="SitcomReality" class="profile-title-image">
+        </div>
+    </header>
+
     <main class="projects-container">
         <div class="projects-grid" id="projects-grid">
             <!-- Projects will be dynamically loaded here -->
@@ -58,7 +54,10 @@
     </main>
 
     <footer class="site-footer">
-        <p>"Reality is stranger than fiction, and twice as poorly written."</p>
+        <img src="sitcomreality.png" alt="SitcomReality" class="footer-logo">
+        <button class="follow-btn" id="follow-btn">
+            <span class="follow-text">Follow</span>
+        </button>
     </footer>
 
     <script type="module" src="api.js"></script>
