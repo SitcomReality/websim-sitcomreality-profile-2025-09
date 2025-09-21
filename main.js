@@ -263,6 +263,8 @@ class SitcomRealityProfile {
                 this.handleTagFilter(e.target);
             } else if (e.target.classList.contains('view-btn')) {
                 this.handleViewChange(e.target);
+            } else if (e.target.id === 'more-tags-btn') {
+                this.toggleMoreTags();
             }
         });
 
@@ -287,6 +289,21 @@ class SitcomRealityProfile {
                         this.setView('list');
                         break;
                 }
+            }
+        });
+    }
+
+    toggleMoreTags() {
+        const moreBtn = document.getElementById('more-tags-btn');
+        const hiddenTags = document.querySelectorAll('.tag-btn[data-tag="Experiment"], .tag-btn[data-tag="Audio"], .tag-btn[data-tag="Info"]');
+        
+        hiddenTags.forEach(tag => {
+            if (tag.style.display === 'none' || tag.style.display === '') {
+                tag.style.display = 'inline-block';
+                moreBtn.textContent = 'Less ▲';
+            } else {
+                tag.style.display = 'none';
+                moreBtn.textContent = 'More ▼';
             }
         });
     }
