@@ -51,10 +51,17 @@ body {
     75% { transform: translateX(-10px) translateY(20px) rotate(0.5deg); }
 }
 
+.profile-title-image {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    display: block;
+    filter: drop-shadow(0 0 20px var(--accent-cyan)44);
+}
+
 .profile-header {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+    text-align: center;
     padding: 2rem;
     margin-bottom: 2rem;
     background: linear-gradient(135deg, var(--secondary-bg)88, transparent);
@@ -125,6 +132,7 @@ body {
 
 .profile-stats {
     display: flex;
+    justify-content: center;
     gap: 2rem;
 }
 
@@ -134,14 +142,14 @@ body {
 
 .stat-number {
     display: block;
-    font-size: 1.8rem;
+    font-size: 1.4rem;
     font-weight: 700;
     font-family: 'Space Mono', monospace;
     color: var(--accent-cyan);
 }
 
 .stat-label {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;

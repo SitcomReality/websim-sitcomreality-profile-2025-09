@@ -80,21 +80,8 @@ class SitcomRealityProfile {
     }
 
     updateCarnivelBanner(projects) {
-        const banner = document.getElementById('carnival-banner');
-        const featuredCount = projects.filter(p => p.featured).length;
-        
-        if (featuredCount > 0) {
-            banner.style.display = 'block';
-            const h2 = banner.querySelector('h2');
-            const p = banner.querySelector('p');
-            
-            h2.textContent = `Behold! ${featuredCount} Featured Digital Wonders!`;
-            p.textContent = 'The finest specimens of organized chaos await your exploration!';
-        } else if (this.currentTag === 'all') {
-            banner.style.display = 'block';
-        } else {
-            banner.style.display = 'none';
-        }
+        // Banner removed - method kept for future use
+        return;
     }
 
     setupEventListeners() {
@@ -199,4 +186,3 @@ class SitcomRealityProfile {
 document.addEventListener('DOMContentLoaded', () => {
     window.sitcomReality = new SitcomRealityProfile();
 });
-
