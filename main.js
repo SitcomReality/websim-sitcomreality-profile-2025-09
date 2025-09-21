@@ -36,10 +36,57 @@ class SitcomRealityProfile {
             if (user) {
                 const stats = await this.api.getUserStats(user.username);
                 UIComponents.updateStats(stats);
+                this.setupFollowButton(user.username);
             }
         } catch (error) {
             console.error('Error loading user data:', error);
         }
+    }
+
+    setupFollowButton(username) {
+        const followBtn = document.getElementById('follow-btn');
+        if (!followBtn) return;
+
+        // Check if user is already following
+        this.checkIfFollowing(username).then(isFollowing => {
+            if (isFollowing) {
+                followBtn.classList.add('following');
+                followBtn.querySelector('.follow-text').textContent = 'Following';
+            }
+        });
+
+        followBtn.addEventListener('click', async () => {
+            const isFollowing = followBtn.classList.contains('following');
+            
+            if (isFollowing) {
+                await this.unfollowUser(username);
+                followBtn.classList.remove('following');
+                followBtn.querySelector('.follow-text').textContent = 'Follow';
+            } else {
+                await this.followUser(username);
+                followBtn.classList.add('following');
+                followBtn.querySelector('.follow-text').textContent = 'Following';
+            }
+        });
+    }
+
+    async checkIfFollowing(username) {
+        // This would check if current user is following the profile owner
+        // For now, return false as the actual implementation would require
+        // checking the current user's following status
+        return false;
+    }
+
+    async followUser(username) {
+        // Implementation would depend on the actual API endpoint
+        console.log(`Following ${username}`);
+        // Example: await fetch(`/api/v1/users/${username}/follow`, { method: 'POST' });
+    }
+
+    async unfollowUser(username) {
+        // Implementation would depend on the actual API endpoint
+        console.log(`Unfollowing ${username}`);
+        // Example: await fetch(`/api/v1/users/${username}/unfollow`, { method: 'POST' });
     }
 
     async loadProjects(loadMore = false) {

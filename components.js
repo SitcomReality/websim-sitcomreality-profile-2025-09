@@ -164,13 +164,8 @@ export class UIComponents {
     }
 
     static updateStats(stats) {
-        const followerCount = document.getElementById('follower-count');
         const projectCount = document.getElementById('project-count');
-        const totalLikes = document.getElementById('total-likes');
-
-        if (followerCount) followerCount.textContent = this.formatNumber(stats.followers);
         if (projectCount) projectCount.textContent = this.formatNumber(stats.projects);
-        if (totalLikes) totalLikes.textContent = this.formatNumber(stats.totalLikes);
     }
 
     static formatNumber(num) {
