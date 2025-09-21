@@ -72,12 +72,17 @@ export class WebsimAPI {
     normalizeProject(item) {
         const src = item.site || item.project || item;
         const id = src.id || src.site_id || src.project_id;
-        const description =
-            src.description || src.desc || src.summary || src.prompt || src.meta?.description || item.description || '';
-        const likes =
-            src.likes ?? src.like_count ?? src.hearts ?? item.likes ?? item.metrics?.likes ?? 0;
-        const views =
-            src.views ?? src.view_count ?? src.impressions ?? item.views ?? item.metrics?.views ?? 0;
+        let description = src.description || src.desc || src.summary || src.prompt || src.meta?.description || item.description || '';
+        if (typeof description === 'object' && description !== null) {
+            description = description.text || description.rendered || description.content || JSON.stringify(description);
+        }
+        const extractNumber = v => {
+            if (v == null) return 0;
+            if (typeof v === 'object') return Number(v.total ?? v.count ?? v.value ?? 0) || 0;
+            return Number(v) || 0;
+        };
+        const likes = extractNumber(src.likes ?? src.like_count ?? src.hearts ?? item.likes ?? item.metrics?.likes);
+        const views = extractNumber(src.views ?? src.view_count ?? src.impressions ?? item.views ?? item.metrics?.views);
         return {
             id,
             title: src.title || src.name || '',
