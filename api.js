@@ -80,6 +80,27 @@ export class WebsimAPI {
         const views = stats.views || 0;
         const comments = stats.comments || 0;
 
+        let thumbnail = null;
+        
+        // Check for thumbnail in project object
+        if (src.thumbnail) {
+            if (typeof src.thumbnail === 'string') {
+                thumbnail = src.thumbnail;
+            } else if (src.thumbnail.url) {
+                thumbnail = src.thumbnail.url;
+            }
+        }
+        
+        // Fallback to screenshot if no thumbnail
+        if (!thumbnail && item.project_revision?.current_screenshot_url) {
+            thumbnail = item.project_revision.current_screenshot_url;
+        }
+        
+        // Final fallback to generated thumbnail
+        if (!thumbnail && id) {
+            thumbnail = `https://images.websim.com/v1/site/${id}/600`;
+        }
+
         return {
             id,
             title: src.title || '',
@@ -88,8 +109,7 @@ export class WebsimAPI {
             views: Number(views) || 0,
             comments: Number(comments) || 0,
             created_at: src.created_at || null,
-            thumbnail: src.thumbnail || item.project_revision?.current_screenshot_url || 
-                      (id ? `https://images.websim.com/v1/site/${id}/600` : null)
+            thumbnail
         };
     }
 }
