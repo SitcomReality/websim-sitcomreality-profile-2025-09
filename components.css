@@ -252,8 +252,8 @@
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    min-height: 300px;
+    gap: 2.5rem;
+    min-height: 400px;
 }
 
 .load-more-container {
@@ -307,23 +307,15 @@
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
-    width: 100%;
     grid-column: 1 / -1;
 }
 
-.featured-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-        rgba(255, 255, 0, 0.05) 0%, 
-        rgba(0, 255, 255, 0.05) 50%, 
-        rgba(255, 0, 255, 0.05) 100%);
-    opacity: 0.3;
-    z-index: -1;
+.regular-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    width: 100%;
 }
 
 .featured-header {

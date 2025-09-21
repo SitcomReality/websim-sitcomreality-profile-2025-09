@@ -106,7 +106,7 @@ class SitcomRealityProfile {
 
         // Add featured section at the top
         const featuredSection = UIComponents.createFeaturedSection(filteredProjects);
-        if (featuredSection) {
+        if (featuredSection && this.currentView === 'gallery') {
             grid.appendChild(featuredSection);
         }
 
@@ -115,7 +115,7 @@ class SitcomRealityProfile {
         projectGrid.className = 'regular-projects';
         
         const regularProjects = this.currentTag === 'featured' 
-            ? [] 
+            ? filteredProjects 
             : filteredProjects.filter(p => !p.featured);
 
         const elements = regularProjects.map(project => {
@@ -130,9 +130,12 @@ class SitcomRealityProfile {
         grid.appendChild(projectGrid);
 
         // Add load more button if there are more projects
-        if (this.hasMore && (regularProjects.length > 0 || this.currentTag === 'featured')) {
+        if (this.hasMore && regularProjects.length > 0) {
             this.addLoadMoreButton();
         }
+        
+        // Update grid class for view type
+        grid.className = `projects-grid ${this.currentView}-view`;
     }
 
     addLoadMoreButton() {
