@@ -1,3 +1,5 @@
+
+```javascript
 export class ProjectManager {
     constructor() {
         this.projects = new Map();
@@ -11,121 +13,117 @@ export class ProjectManager {
             tags: ['Featured', 'Game', 'Visual', 'WIP'],
             featured: true
         });
-        
+
         this.addProject('hufayh14hncvho6h7s5n', {
             tags: ['Featured', 'Visual', 'WIP'],
             featured: true
         });
-        
+
         this.addProject('qmowqw8hiuovvdwd5o4i', {
             tags: ['Featured', 'Tool'],
             featured: true
         });
-        
+
         this.addProject('4anc6z111e5266_4oe0q', {
             tags: ['Game', 'WIP']
         });
-        
+
         this.addProject('gsvr_qti4b9uw3_f3h2e', {
             tags: ['Game', 'WIP']
         });
-        
+
         this.addProject('70ioreqa5c0lp_rpw2rl', {
             tags: ['Game']
         });
-        
+
         this.addProject('xczvaq16bkhc44qh2dvi', {
             tags: ['Tool', 'Game']
         });
-        
+
         this.addProject('lpj2hau381mg9zxulvqk', {
             tags: ['Tool', 'Visual']
         });
-        
+
         this.addProject('g__s7av40x38v_ea2o3x', {
             tags: ['Tool', 'Game']
         });
-        
+
         this.addProject('i4uvm6nfmc4_jb_7vsrh', {
             tags: ['Game']
         });
-        
+
         this.addProject('2zsb0vtyjs1exni5pme1', {
             tags: ['Tool', 'Visual']
         });
-        
+
         this.addProject('7tfxa1pyuojl30iriy04', {
             tags: ['Game']
         });
-        
+
         this.addProject('ahsnyclos__omrd8gvva', {
             tags: ['Tool', 'Visual']
         });
-        
+
         this.addProject('xf11ipsng8w2ed7nnqbw', {
             tags: ['Tool', 'Audio']
         });
-        
+
         this.addProject('x0qficmtdyjvglpf_4z_', {
             tags: ['Game', 'Abandoned']
         });
-        
+
         this.addProject('dscvamgejc_0hsupaiy5', {
             tags: ['Tool', 'Game']
         });
-        
+
         this.addProject('yyywnd7b2m27v3ey5qto', {
             tags: ['Tool', 'Visual']
         });
-        
+
         this.addProject('zuwba_cnujr48kq39s42', {
             tags: ['Game', 'Visual']
         });
-        
+
         this.addProject('bk3u8yfuf22fgk35i0at', {
             tags: ['Info']
         });
-        
+
         this.addProject('85nvun7l4p7o80v7jtdd', {
             tags: ['Tool']
         });
-        
+
         this.addProject('w5qb0j66h66e8bw6vtwv', {
             tags: ['Game']
         });
-        
+
         this.addProject('dyhxj6_67a8kb5qrq7pq', {
             tags: ['Game']
+        });
+
+        this.addProject('qpcl_w4vwhmowsgb784p', {
+            tags: ['Experiment']
+        });
+
+        this.addProject('vacp80nvd2hfar_9skv5', {
+            tags: ['Game', 'WIP']
+        });
+
+        this.addProject('07mmlbrjtmcmcoddhrpn', {
+            tags: ['Experiment'],
+            customDescription: 'Blob Forge'
         });
 
         // New projects added
         this.addProject('_z3ks_okrtkxa10t52y0', {
             tags: ['Tool', 'Experiment', 'Visual']
         });
-        
-        this.addProject('ndhrek86riitiq4ba7zq', {
-            tags: ['Tool', 'Visual']
-        });
-        
-        this.addProject('omszny2kivglbeb71cka', {
-            tags: ['Audio', 'Experiment']
-        });
-        
-        this.addProject('x20ytlayrazkkyehz9ob', {
-            tags: ['Experiment']
-        });
-        
-        this.addProject('qpcl_w4vwhmowsgb784p', {
-            tags: ['Experiment']
-        });
-        
-        this.addProject('vacp80nvd2hfar_9skv5', {
+
+        this.addProject('tchzmun3py53ocig7sz_', {
             tags: ['Game', 'WIP']
         });
-        
-        this.addProject('07mmlbrjtmcmcoddhrpn', {
-            tags: ['Experiment'],
-            customDescription: 'Blob Forge'
+
+        this.addProject('ndhrek86riitiq4ba7zq', {
+            tags: ['Tool', 'Visual']
         });
     }
 
@@ -155,7 +153,7 @@ export class ProjectManager {
     }
 
     getProjectsByTag(tag) {
-        return Array.from(this.projects.values()).filter(project => 
+        return Array.from(this.projects.values()).filter(project =>
             project.tags.includes(tag)
         );
     }
@@ -183,7 +181,7 @@ export class ProjectManager {
         if (tag === 'featured') {
             filtered = projects.filter(project => project.featured);
         } else if (tag !== 'all') {
-            filtered = projects.filter(project => 
+            filtered = projects.filter(project =>
                 project.tags.includes(tag)
             );
         }
@@ -203,7 +201,7 @@ export class ProjectManager {
         const existing = this.projects.get(projectId);
         if (existing) {
             this.projects.set(projectId, { ...existing, ...updates });
-            
+
             if (updates.featured) {
                 this.featuredProjects.add(projectId);
             } else if (updates.featured === false) {
