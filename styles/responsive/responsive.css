@@ -1,0 +1,159 @@
+
+```
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .profile-name {
+        font-size: 2.5rem;
+    }
+
+    .profile-stats {
+        justify-content: center;
+    }
+
+    .project-controls {
+        flex-direction: row;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .tag-filters {
+        justify-content: flex-start;
+        flex: 1;
+    }
+
+    .view-controls {
+        margin-left: 0.5rem;
+    }
+
+    .tag-filters {
+        gap: 0.3rem;
+    }
+
+    .tag-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .view-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+
+    .projects-container {
+        padding: 0 1rem 3.5rem;
+    }
+
+    .site-footer {
+        margin-bottom: 3.5rem;
+    }
+
+    /* Show more tags button on mobile */
+    .more-tags-btn {
+        display: inline-block;
+    }
+
+    /* Show only most important tags on mobile */
+    .tag-btn[data-tag="Game"],
+    .tag-btn[data-tag="Tool"],
+    .tag-btn[data-tag="Visual"] {
+        display: inline-block;
+    }
+
+    .tag-btn[data-tag="Info"] {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-name {
+        font-size: 2rem;
+    }
+
+    .profile-tagline {
+        font-size: 1rem;
+    }
+
+    .profile-stats {
+        gap: 1rem;
+    }
+
+    .tag-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .project-card {
+        padding: 1rem;
+    }
+
+    .view-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+
+    .projects-container {
+        padding: 0 0.75rem 3rem;
+    }
+}
+
+@media (min-width: 769px) {
+    /* Show all tags on desktop */
+    .tag-btn[data-tag="Experiment"],
+    .tag-btn[data-tag="Audio"],
+    .tag-btn[data-tag="Info"] {
+        display: inline-block;
+    }
+}
+
+@media (min-width: 1200px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+
+    .profile-header {
+        padding: 1rem;
+    }
+
+    .projects-container {
+        padding: 0 3rem;
+    }
+}
+
+.projects-grid.list-view {
+    display: block;
+    column-gap: 0;
+}
+
+.projects-grid.list-view .project-card {
+    display: none;
+}
+
+.projects-grid.list-view .project-list-item {
+    display: flex;
+}
+
+.projects-grid.gallery-view .project-list-item {
+    display: none;
+}
+
+.projects-grid.gallery-view .project-card {
+    display: block;
+}
