@@ -18,6 +18,7 @@
         flex-direction: row;
         gap: 0.5rem;
         padding: 0.5rem 0.75rem;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
     }
     
     .tag-filters {
