@@ -96,6 +96,29 @@ export class WebsimAPI {
         }
     }
 
+    async getProjectById(projectId) {
+        const cacheKey = `project-${projectId}`;
+
+        if (this.cache.has(cacheKey)) {
+            const cached = this.cache.get(cacheKey);
+            if (Date.now() - cached.timestamp < this.cacheTimeout) {
+                return cached.data;
+            }
+        }
+
+        try {
+            const response = await fetch(`/api/v1/projects/${projectId}`);
+            const data = await response.json();
+            
+            const project = this.normalizeProject(data);
+            this.cache.set(cacheKey, { data: project, timestamp: Date.now() });
+            return project;
+        } catch (error) {
+            console.error(`Error fetching project ${projectId}:`, error);
+            return null;
+        }
+    }
+
     clearCache() {
         this.cache.clear();
     }

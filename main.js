@@ -109,16 +109,53 @@ class SitcomRealityProfile {
 
             const newProjects = this.projectManager.mergeWithAPIData(apiProjects);
             
+            // Get all project IDs that have metadata
+            const allMetadataIds = Array.from(this.projectManager.projects.keys());
+            const loadedProjectIds = new Set(newProjects.map(p => p.id));
+            
+            // Find missing projects that have metadata but weren't returned by API
+            const missingProjectIds = allMetadataIds.filter(id => !loadedProjectIds.has(id));
+            
+            // Fetch missing projects individually
+            const missingProjectsPromises = missingProjectIds.map(async (id) => {
+                const projectData = await this.api.getProjectById(id);
+                if (projectData) {
+                    const metadata = this.projectManager.getProject(id) || {};
+                    return {
+                        ...projectData,
+                        ...metadata,
+                        tags: metadata.tags || [],
+                        featured: metadata.featured || false
+                    };
+                }
+                return null;
+            });
+
+            const missingProjects = (await Promise.all(missingProjectsPromises))
+                .filter(project => project !== null);
+
+            // Combine all projects
+            const allProjects = [...newProjects, ...missingProjects];
+            
+            // Remove duplicates based on ID, keeping the API data when available
+            const uniqueProjects = allProjects.reduce((acc, project) => {
+                const existing = acc.find(p => p.id === project.id);
+                if (!existing) {
+                    acc.push(project);
+                }
+                return acc;
+            }, []);
+
             if (loadMore) {
                 // Filter out any projects that might already be loaded
                 const existingIds = new Set(this.projects.map(p => p.id));
-                const uniqueNewProjects = newProjects.filter(project => !existingIds.has(project.id));
+                const uniqueNewProjects = uniqueProjects.filter(project => !existingIds.has(project.id));
                 
                 this.projects = [...this.projects, ...uniqueNewProjects];
                 this.currentOffset += uniqueNewProjects.length;
             } else {
-                this.projects = newProjects;
-                this.currentOffset = newProjects.length;
+                this.projects = uniqueProjects;
+                this.currentOffset = uniqueProjects.length;
             }
             
             // Only show load more button if we got the full limit and hasMore is true
