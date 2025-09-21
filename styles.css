@@ -176,6 +176,7 @@ body {
     backdrop-filter: blur(10px);
     z-index: 100;
     flex-wrap: nowrap;
+    margin-bottom: 0;
 }
 
 .tag-filters {
@@ -220,6 +221,8 @@ body {
 .view-controls {
     flex-shrink: 0;
     margin-left: 1rem;
+    display: flex;
+    flex-direction: row;
 }
 
 .view-btn {
