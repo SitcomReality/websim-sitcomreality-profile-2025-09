@@ -26,13 +26,10 @@ export class WebsimAPI {
         try {
             const response = await fetch(`/api/v1/users/${username}/projects?limit=${limit}`);
             const data = await response.json();
-            
-            this.cache.set(cacheKey, {
-                data: data.projects?.data || [],
-                timestamp: Date.now()
-            });
-            
-            return data.projects?.data || [];
+            const raw = data.projects?.data || data.data || data.projects || [];
+            const normalized = raw.map(p => this.normalizeProject(p)).filter(p => p.id);
+            this.cache.set(cacheKey, { data: normalized, timestamp: Date.now() });
+            return normalized;
         } catch (error) {
             console.error('Error fetching user projects:', error);
             return [];
@@ -50,25 +47,17 @@ export class WebsimAPI {
         }
 
         try {
-            const [followersResponse, projectsResponse] = await Promise.all([
+            const [followersResponse, userProjects] = await Promise.all([
                 fetch(`/api/v1/users/${username}/followers`),
-                fetch(`/api/v1/users/${username}/projects`)
+                this.getUserProjects(username)
             ]);
-            
             const followersData = await followersResponse.json();
-            const projectsData = await projectsResponse.json();
-            
             const stats = {
-                followers: followersData.followers?.total || 0,
-                projects: projectsData.projects?.total || 0,
-                totalLikes: projectsData.projects?.data?.reduce((sum, project) => sum + (project.likes || 0), 0) || 0
+                followers: followersData.followers?.total || followersData.total || 0,
+                projects: userProjects.length,
+                totalLikes: userProjects.reduce((s, p) => s + (p.likes || 0), 0)
             };
-            
-            this.cache.set(cacheKey, {
-                data: stats,
-                timestamp: Date.now()
-            });
-            
+            this.cache.set(cacheKey, { data: stats, timestamp: Date.now() });
             return stats;
         } catch (error) {
             console.error('Error fetching user stats:', error);
@@ -79,5 +68,16 @@ export class WebsimAPI {
     clearCache() {
         this.cache.clear();
     }
-}
 
+    normalizeProject(item) {
+        const src = item.site || item.project || item;
+        return {
+            id: src.id || src.site_id || src.project_id,
+            title: src.title || src.name || '',
+            description: src.description || src.desc || '',
+            likes: src.likes ?? src.like_count ?? src.hearts ?? 0,
+            views: src.views ?? src.view_count ?? src.impressions ?? 0,
+            created_at: src.created_at || src.createdAt || src.created || null
+        };
+    }
+}
