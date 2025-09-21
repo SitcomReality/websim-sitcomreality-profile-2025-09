@@ -3,12 +3,9 @@ export class ProjectManager {
         this.projects = new Map();
         this.featuredProjects = new Set();
         this.placeholderPrefix = 'TEMP_PLACEHOLDER_';
-        this.initializeProjects();
-    }
-
-    initializeProjects() {
-        // Add 10 temporary placeholder projects
-        const placeholderProjects = [
+        
+        /* @tweakable array of 10 placeholder project configurations with tags and descriptions */
+        this.placeholderConfigs = [
             { tags: ['Game', 'WIP'], featured: false, customDescription: 'A gaming experiment in progress' },
             { tags: ['Tool', 'Audio'], featured: false, customDescription: 'Audio manipulation tool' },
             { tags: ['Visual', 'Experiment'], featured: false, customDescription: 'Visual effects playground' },
@@ -20,12 +17,19 @@ export class ProjectManager {
             { tags: ['Info', 'Tool'], featured: false, customDescription: 'Data processing utility' },
             { tags: ['Game', 'Audio'], featured: false, customDescription: 'Audio-driven game' }
         ];
+        
+        this.initializeProjects();
+    }
 
-        placeholderProjects.forEach((project, index) => {
-            this.addProject(`${this.placeholderPrefix}${index}`, {
-                tags: project.tags,
-                featured: project.featured,
-                customDescription: project.customDescription,
+    initializeProjects() {
+        // Add 10 temporary placeholder projects
+        this.placeholderConfigs.forEach((config, index) => {
+            /* @tweakable individual placeholder project ID - change this to a real project ID */
+            const projectId = `${this.placeholderPrefix}${index}`;
+            this.addProject(projectId, {
+                tags: config.tags,
+                featured: config.featured,
+                customDescription: config.customDescription,
                 internalNotes: 'Temporary placeholder - requires real project ID'
             });
         });
