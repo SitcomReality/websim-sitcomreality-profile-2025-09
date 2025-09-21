@@ -153,14 +153,18 @@ class SitcomRealityProfile {
             return;
         }
 
-        const featuredSection = UIComponents.createFeaturedSection(filteredProjects);
-        if (featuredSection) {
-            grid.appendChild(featuredSection);
+        // Only show featured section when viewing "all" projects
+        if (this.currentTag === 'all') {
+            const featuredSection = UIComponents.createFeaturedSection(filteredProjects);
+            if (featuredSection) {
+                grid.appendChild(featuredSection);
+            }
         }
 
-        const regularProjects = this.currentTag === 'featured' 
-            ? [] 
-            : filteredProjects.filter(p => !p.featured);
+        // For non-featured views, show all projects including featured ones
+        const regularProjects = this.currentTag === 'all' 
+            ? filteredProjects.filter(p => !p.featured)
+            : filteredProjects;
 
         const elements = regularProjects.map(project => {
             const element = UIComponents.createProjectCard(project, this.currentView);
@@ -171,7 +175,7 @@ class SitcomRealityProfile {
         elements.forEach(element => grid.appendChild(element));
         this.animations.staggerAnimation(elements, 50);
 
-        if (this.hasMore && (regularProjects.length > 0 || this.currentTag === 'featured')) {
+        if (this.hasMore && regularProjects.length > 0) {
             this.addLoadMoreButton();
         }
     }
