@@ -18,7 +18,7 @@ export class ProjectManager {
         });
         
         this.addProject('qmowqw8hiuovvdwd5o4i', {
-            tags: ['Featured'],
+            tags: ['Featured', 'Visual', 'WIP', 'Tool'],
             featured: true
         });
         
