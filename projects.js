@@ -97,6 +97,36 @@ export class ProjectManager {
         this.addProject('dyhxj6_67a8kb5qrq7pq', {
             tags: ['Game']
         });
+
+        // New projects added
+        this.addProject('_z3ks_okrtkxa10t52y0', {
+            tags: ['Tool', 'Experiment', 'Visual']
+        });
+        
+        this.addProject('ndhrek86riitiq4ba7zq', {
+            tags: ['Tool', 'Visual']
+        });
+        
+        this.addProject('omszny2kivglbeb71cka', {
+            tags: ['Audio', 'Experiment']
+        });
+        
+        this.addProject('x20ytlayrazkkyehz9ob', {
+            tags: ['Experiment']
+        });
+        
+        this.addProject('qpcl_w4vwhmowsgb784p', {
+            tags: ['Experiment']
+        });
+        
+        this.addProject('vacp80nvd2hfar_9skv5', {
+            tags: ['Game', 'WIP']
+        });
+        
+        this.addProject('07mmlbrjtmcmcoddhrpn', {
+            tags: ['Experiment'],
+            customDescription: 'Blob Forge'
+        });
     }
 
     addProject(projectId, metadata) {
