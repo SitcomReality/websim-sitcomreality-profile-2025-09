@@ -34,8 +34,6 @@ class SitcomRealityProfile {
         try {
             const user = await this.api.getUser();
             if (user) {
-                const stats = await this.api.getUserStats(user.username);
-                UIComponents.updateStats(stats);
                 this.setupFollowButton(user.username);
             }
         } catch (error) {

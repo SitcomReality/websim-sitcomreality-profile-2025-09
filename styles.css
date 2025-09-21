@@ -71,6 +71,12 @@ body {
     position: relative;
 }
 
+.profile-info {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
 .profile-avatar-container {
     position: relative;
     flex-shrink: 0;
@@ -106,10 +112,6 @@ body {
 @keyframes reality-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
-}
-
-.profile-info {
-    flex: 1;
 }
 
 .profile-name {
@@ -331,6 +333,9 @@ body {
 }
 
 .follow-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
     padding: 0.6rem 1.2rem;
     background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
     border: none;
@@ -341,7 +346,6 @@ body {
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
-    position: relative;
     overflow: hidden;
 }
 
