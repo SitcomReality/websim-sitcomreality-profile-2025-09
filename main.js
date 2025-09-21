@@ -61,14 +61,19 @@ class SitcomRealityProfile {
             const newProjects = this.projectManager.mergeWithAPIData(apiProjects);
             
             if (loadMore) {
-                this.projects = [...this.projects, ...newProjects];
-                this.currentOffset += newProjects.length;
+                // Filter out any projects that might already be loaded
+                const existingIds = new Set(this.projects.map(p => p.id));
+                const uniqueNewProjects = newProjects.filter(project => !existingIds.has(project.id));
+                
+                this.projects = [...this.projects, ...uniqueNewProjects];
+                this.currentOffset += uniqueNewProjects.length;
             } else {
                 this.projects = newProjects;
                 this.currentOffset = newProjects.length;
             }
             
-            this.hasMore = hasMore;
+            // Only show load more button if we got the full limit and hasMore is true
+            this.hasMore = hasMore && apiProjects.length === this.limit;
             this.renderProjects();
             
             if (loadMore) {

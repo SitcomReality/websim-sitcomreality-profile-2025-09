@@ -57,7 +57,7 @@ export class WebsimAPI {
             });
 
             const normalized = Array.from(allProjects.values());
-            const hasMore = publicProjects.length === limit || postedProjects.length === limit;
+            const hasMore = normalized.length === limit;
 
             this.cache.set(cacheKey, { data: { projects: normalized, hasMore }, timestamp: Date.now() });
             return { projects: normalized, hasMore };
