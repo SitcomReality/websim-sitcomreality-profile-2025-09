@@ -1,3 +1,5 @@
+
+```javascript
 export class WebsimAPI {
     constructor() {
         this.cache = new Map();
@@ -15,7 +17,7 @@ export class WebsimAPI {
 
     async getUserProjects(username, limit = 50, offset = 0) {
         const cacheKey = `user-projects-${username}-${offset}-${limit}`;
-        
+
         if (this.cache.has(cacheKey)) {
             const cached = this.cache.get(cacheKey);
             if (Date.now() - cached.timestamp < this.cacheTimeout) {
@@ -24,43 +26,41 @@ export class WebsimAPI {
         }
 
         try {
-            // Fetch both public/recent projects and posted projects in parallel
+            // Fetch both posted and non-posted projects
             const [publicResponse, postedResponse] = await Promise.all([
                 fetch(`/api/v1/users/${username}/projects?limit=${limit}&offset=${offset}`),
-                fetch(`/api/v1/users/${username}/posted-projects?limit=${limit}&offset=${offset}`)
+                fetch(`/api/v1/users/${username}/projects?limit=${limit}&offset=${offset}&posted=true`)
             ]);
 
             const publicData = await publicResponse.json();
             const postedData = await postedResponse.json();
 
-            // Extract projects from both responses
+            // Combine and deduplicate projects
             const publicProjects = publicData.projects?.data || publicData.data || publicData.projects || [];
-            const postedProjects = postedData.posted_projects?.data || postedData.data || postedData.posted_projects || [];
+            const postedProjects = postedData.projects?.data || postedData.data || postedData.projects || [];
 
-            // Merge and deduplicate projects by ID
-            const allProjectsMap = new Map();
-            
+            // Create a Map to deduplicate by project ID
+            const allProjects = new Map();
+
             // Add public projects first
             publicProjects.forEach(project => {
                 const normalized = this.normalizeProject(project);
                 if (normalized.id) {
-                    allProjectsMap.set(normalized.id, normalized);
+                    allProjects.set(normalized.id, normalized);
                 }
             });
 
-            // Add posted projects, overwriting if ID already exists (posted takes precedence)
+            // Add posted projects (will overwrite duplicates if any)
             postedProjects.forEach(project => {
                 const normalized = this.normalizeProject(project);
                 if (normalized.id) {
-                    allProjectsMap.set(normalized.id, normalized);
+                    allProjects.set(normalized.id, normalized);
                 }
             });
 
-            const normalized = Array.from(allProjectsMap.values());
-            
-            // Check if there are more projects (if either endpoint had more)
-            const hasMore = (publicProjects.length === limit) || (postedProjects.length === limit);
-            
+            const normalized = Array.from(allProjects.values());
+            const hasMore = publicProjects.length === limit || postedProjects.length === limit;
+
             this.cache.set(cacheKey, { data: { projects: normalized, hasMore }, timestamp: Date.now() });
             return { projects: normalized, hasMore };
         } catch (error) {
@@ -71,7 +71,7 @@ export class WebsimAPI {
 
     async getUserStats(username) {
         const cacheKey = `user-stats-${username}`;
-        
+
         if (this.cache.has(cacheKey)) {
             const cached = this.cache.get(cacheKey);
             if (Date.now() - cached.timestamp < this.cacheTimeout) {
@@ -105,16 +105,16 @@ export class WebsimAPI {
     normalizeProject(item) {
         const src = item.project || item;
         const id = src.id || item.id;
-        
+
         const description = src.description || '';
         const stats = src.stats || {};
-        
+
         const likes = stats.likes || 0;
         const views = stats.views || 0;
         const comments = stats.comments || 0;
 
         let thumbnail = null;
-        
+
         // Check for thumbnail in project object
         if (src.thumbnail) {
             if (typeof src.thumbnail === 'string') {
@@ -123,12 +123,12 @@ export class WebsimAPI {
                 thumbnail = src.thumbnail.url;
             }
         }
-        
+
         // Fallback to screenshot if no thumbnail
         if (!thumbnail && item.project_revision?.current_screenshot_url) {
             thumbnail = item.project_revision.current_screenshot_url;
         }
-        
+
         // Final fallback to generated thumbnail
         if (!thumbnail && id) {
             thumbnail = `https://images.websim.com/v1/site/${id}/600`;
