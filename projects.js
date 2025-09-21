@@ -6,16 +6,97 @@ export class ProjectManager {
     }
 
     initializeProjects() {
-        // Future projects will be added here
-        // Example structure for when projects are added:
-        /*
-        this.addProject('project-id-1', {
-            tags: ['Game', 'Finished'],
-            featured: true,
-            customDescription: 'Custom description override',
-            internalNotes: 'Internal notes for management'
+        // Add project metadata with tags and featured status
+        this.addProject('i1uj07jmtpm6j1vdjed1', {
+            tags: ['Featured', 'Game', 'Visual', 'WIP'],
+            featured: true
         });
-        */
+        
+        this.addProject('hufayh14hncvho6h7s5n', {
+            tags: ['Featured', 'Visual', 'WIP'],
+            featured: true
+        });
+        
+        this.addProject('qmowqw8hiuovvdwd5o4i', {
+            tags: ['Featured'],
+            featured: true
+        });
+        
+        this.addProject('4anc6z111e5266_4oe0q', {
+            tags: ['Game', 'WIP']
+        });
+        
+        this.addProject('gsvr_qti4b9uw3_f3h2e', {
+            tags: ['Game', 'WIP']
+        });
+        
+        this.addProject('70ioreqa5c0lp_rpw2rl', {
+            tags: ['Game']
+        });
+        
+        this.addProject('xczvaq16bkhc44qh2dvi', {
+            tags: ['Tool', 'Game']
+        });
+        
+        this.addProject('lpj2hau381mg9zxulvqk', {
+            tags: ['Tool', 'Visual']
+        });
+        
+        this.addProject('g__s7av40x38v_ea2o3x', {
+            tags: ['Tool', 'Game']
+        });
+        
+        this.addProject('i4uvm6nfmc4_jb_7vsrh', {
+            tags: ['Game']
+        });
+        
+        this.addProject('2zsb0vtyjs1exni5pme1', {
+            tags: ['Tool', 'Visual']
+        });
+        
+        this.addProject('7tfxa1pyuojl30iriy04', {
+            tags: ['Game']
+        });
+        
+        this.addProject('ahsnyclos__omrd8gvva', {
+            tags: ['Tool', 'Visual']
+        });
+        
+        this.addProject('xf11ipsng8w2ed7nnqbw', {
+            tags: ['Tool', 'Audio']
+        });
+        
+        this.addProject('x0qficmtdyjvglpf_4z_', {
+            tags: ['Game', 'Abandoned']
+        });
+        
+        this.addProject('dscvamgejc_0hsupaiy5', {
+            tags: ['Tool', 'Game']
+        });
+        
+        this.addProject('yyywnd7b2m27v3ey5qto', {
+            tags: ['Tool', 'Visual']
+        });
+        
+        this.addProject('zuwba_cnujr48kq39s42', {
+            tags: ['Game', 'Visual']
+        });
+        
+        this.addProject('bk3u8yfuf22fgk35i0at', {
+            tags: ['Info']
+        });
+        
+        this.addProject('85nvun7l4p7o80v7jtdd', {
+            tags: ['Tool']
+        });
+        
+        this.addProject('w5qb0j66h66e8bw6vtwv', {
+            tags: ['Game']
+        });
+        
+        this.addProject('dyhxj6_67a8kb5qrq7pq', {
+            tags: ['Game']
+        });
     }
 
     addProject(projectId, metadata) {
@@ -117,4 +198,3 @@ export class ProjectManager {
         }
     }
 }
-
