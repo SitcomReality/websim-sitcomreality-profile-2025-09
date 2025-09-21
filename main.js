@@ -21,6 +21,8 @@ class SitcomRealityProfile {
 
     async init() {
         this.showLoading();
+        const grid = document.getElementById('projects-grid');
+        if (grid) grid.className = 'projects-grid gallery-view';
         await this.loadUserData();
         await this.loadProjects();
         this.setupEventListeners();
@@ -104,18 +106,13 @@ class SitcomRealityProfile {
             return;
         }
 
-        // Add featured section at the top
         const featuredSection = UIComponents.createFeaturedSection(filteredProjects);
-        if (featuredSection && this.currentView === 'gallery') {
+        if (featuredSection) {
             grid.appendChild(featuredSection);
         }
 
-        // Add regular project grid
-        const projectGrid = document.createElement('div');
-        projectGrid.className = 'regular-projects';
-        
         const regularProjects = this.currentTag === 'featured' 
-            ? filteredProjects 
+            ? [] 
             : filteredProjects.filter(p => !p.featured);
 
         const elements = regularProjects.map(project => {
@@ -124,18 +121,12 @@ class SitcomRealityProfile {
             return element;
         });
 
-        elements.forEach(element => projectGrid.appendChild(element));
+        elements.forEach(element => grid.appendChild(element));
         this.animations.staggerAnimation(elements, 50);
-        
-        grid.appendChild(projectGrid);
 
-        // Add load more button if there are more projects
-        if (this.hasMore && regularProjects.length > 0) {
+        if (this.hasMore && (regularProjects.length > 0 || this.currentTag === 'featured')) {
             this.addLoadMoreButton();
         }
-        
-        // Update grid class for view type
-        grid.className = `projects-grid ${this.currentView}-view`;
     }
 
     addLoadMoreButton() {

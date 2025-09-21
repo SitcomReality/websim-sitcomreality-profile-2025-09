@@ -99,6 +99,7 @@
 
 .projects-grid.list-view {
     display: block;
+    column-gap: 0;
 }
 
 .projects-grid.list-view .project-card {
