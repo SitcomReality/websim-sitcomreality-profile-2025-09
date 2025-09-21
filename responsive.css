@@ -1,0 +1,119 @@
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .profile-name {
+        font-size: 2.5rem;
+    }
+    
+    .profile-stats {
+        justify-content: center;
+    }
+    
+    .project-controls {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .tag-filters {
+        justify-content: center;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .projects-container {
+        padding: 0 1rem;
+    }
+    
+    .carnival-banner {
+        padding: 1.5rem;
+    }
+    
+    .carnival-banner h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-name {
+        font-size: 2rem;
+    }
+    
+    .profile-tagline {
+        font-size: 1rem;
+    }
+    
+    .profile-stats {
+        gap: 1rem;
+    }
+    
+    .tag-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .carnival-banner h2 {
+        font-size: 1.7rem;
+    }
+    
+    .carnival-banner p {
+        font-size: 1rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .project-card {
+        padding: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+    
+    .profile-header {
+        padding: 3rem;
+    }
+    
+    .projects-container {
+        padding: 0 3rem;
+    }
+}
+
+.projects-grid.list-view {
+    display: block;
+}
+
+.projects-grid.list-view .project-card {
+    display: none;
+}
+
+.projects-grid.list-view .project-list-item {
+    display: flex;
+}
+
+.projects-grid.gallery-view .project-list-item {
+    display: none;
+}
+
+.projects-grid.gallery-view .project-card {
+    display: block;
+}
+

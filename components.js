@@ -1,0 +1,134 @@
+export class UIComponents {
+    static createProjectCard(project, viewType = 'gallery') {
+        if (viewType === 'list') {
+            return this.createProjectListItem(project);
+        }
+
+        const card = document.createElement('div');
+        card.className = `project-card ${project.featured ? 'featured' : ''}`;
+        card.dataset.projectId = project.id;
+        
+        const tagsHTML = project.tags.map(tag => 
+            `<span class="project-tag tag-${tag}">${tag}</span>`
+        ).join('');
+
+        card.innerHTML = `
+            <div class="project-header">
+                <h3 class="project-title">${project.title}</h3>
+            </div>
+            <div class="project-tags">${tagsHTML}</div>
+            <p class="project-description">${project.description}</p>
+            <div class="project-stats">
+                <div class="project-stat">
+                    <span class="project-stat-icon">♥</span>
+                    <span>${project.likes || 0}</span>
+                </div>
+                <div class="project-stat">
+                    <span class="project-stat-icon">👁</span>
+                    <span>${project.views || 0}</span>
+                </div>
+                <div class="project-stat">
+                    <span class="project-stat-icon">📅</span>
+                    <span>${this.formatDate(project.created_at)}</span>
+                </div>
+            </div>
+        `;
+
+        card.addEventListener('click', () => {
+            window.open(`https://websim.com/c/${project.id}`, '_blank');
+        });
+
+        return card;
+    }
+
+    static createProjectListItem(project) {
+        const item = document.createElement('div');
+        item.className = 'project-list-item';
+        item.dataset.projectId = project.id;
+
+        const tagsHTML = project.tags.slice(0, 3).map(tag => 
+            `<span class="project-tag tag-${tag}">${tag}</span>`
+        ).join('');
+
+        item.innerHTML = `
+            <div class="project-list-info">
+                <h3 class="project-list-title">${project.title}</h3>
+                <p class="project-list-description">${project.description}</p>
+                <div class="project-tags">${tagsHTML}</div>
+            </div>
+            <div class="project-list-stats">
+                <div class="project-stat">
+                    <span>♥ ${project.likes || 0}</span>
+                </div>
+                <div class="project-stat">
+                    <span>👁 ${project.views || 0}</span>
+                </div>
+            </div>
+        `;
+
+        item.addEventListener('click', () => {
+            window.open(`https://websim.com/c/${project.id}`, '_blank');
+        });
+
+        return item;
+    }
+
+    static createLoadingState(message = 'Loading...') {
+        const loader = document.createElement('div');
+        loader.className = 'loading-state active';
+        loader.innerHTML = `
+            <div class="loading-spinner"></div>
+            <p>${message}</p>
+        `;
+        return loader;
+    }
+
+    static createEmptyState(message = 'No projects found', subtitle = 'Try adjusting your filters') {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+            <div class="empty-icon">🎭</div>
+            <h3>${message}</h3>
+            <p>${subtitle}</p>
+        `;
+        return empty;
+    }
+
+    static formatDate(dateString) {
+        if (!dateString) return 'Unknown';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { 
+            month: 'short', 
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+
+    static animateIn(element, delay = 0) {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        }, delay);
+    }
+
+    static updateStats(stats) {
+        const followerCount = document.getElementById('follower-count');
+        const projectCount = document.getElementById('project-count');
+        const totalLikes = document.getElementById('total-likes');
+
+        if (followerCount) followerCount.textContent = this.formatNumber(stats.followers);
+        if (projectCount) projectCount.textContent = this.formatNumber(stats.projects);
+        if (totalLikes) totalLikes.textContent = this.formatNumber(stats.totalLikes);
+    }
+
+    static formatNumber(num) {
+        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return num.toString();
+    }
+}
+
