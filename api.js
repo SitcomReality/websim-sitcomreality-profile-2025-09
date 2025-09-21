@@ -24,15 +24,44 @@ export class WebsimAPI {
         }
 
         try {
-            const response = await fetch(`/api/v1/users/${username}/projects?limit=${limit}&offset=${offset}`);
-            const data = await response.json();
-            const raw = data.projects?.data || data.data || data.projects || [];
-            const normalized = raw.map(p => this.normalizeProject(p)).filter(p => p.id);
+            // Fetch both public/recent projects and posted projects in parallel
+            const [publicResponse, postedResponse] = await Promise.all([
+                fetch(`/api/v1/users/${username}/projects?limit=${limit}&offset=${offset}`),
+                fetch(`/api/v1/users/${username}/posted-projects?limit=${limit}&offset=${offset}`)
+            ]);
+
+            const publicData = await publicResponse.json();
+            const postedData = await postedResponse.json();
+
+            // Extract projects from both responses
+            const publicProjects = publicData.projects?.data || publicData.data || publicData.projects || [];
+            const postedProjects = postedData.posted_projects?.data || postedData.data || postedData.posted_projects || [];
+
+            // Merge and deduplicate projects by ID
+            const allProjectsMap = new Map();
             
-            // Check if there are more projects
-            const hasMore = raw.length === limit;
+            // Add public projects first
+            publicProjects.forEach(project => {
+                const normalized = this.normalizeProject(project);
+                if (normalized.id) {
+                    allProjectsMap.set(normalized.id, normalized);
+                }
+            });
+
+            // Add posted projects, overwriting if ID already exists (posted takes precedence)
+            postedProjects.forEach(project => {
+                const normalized = this.normalizeProject(project);
+                if (normalized.id) {
+                    allProjectsMap.set(normalized.id, normalized);
+                }
+            });
+
+            const normalized = Array.from(allProjectsMap.values());
             
-            this.cache.set(cacheKey, { data: normalized, timestamp: Date.now() });
+            // Check if there are more projects (if either endpoint had more)
+            const hasMore = (publicProjects.length === limit) || (postedProjects.length === limit);
+            
+            this.cache.set(cacheKey, { data: { projects: normalized, hasMore }, timestamp: Date.now() });
             return { projects: normalized, hasMore };
         } catch (error) {
             console.error('Error fetching user projects:', error);
@@ -58,8 +87,8 @@ export class WebsimAPI {
             const followersData = await followersResponse.json();
             const stats = {
                 followers: followersData.followers?.total || followersData.total || 0,
-                projects: userProjects.length,
-                totalLikes: userProjects.reduce((s, p) => s + (p.likes || 0), 0)
+                projects: userProjects.projects.length,
+                totalLikes: userProjects.projects.reduce((s, p) => s + (p.likes || 0), 0)
             };
             this.cache.set(cacheKey, { data: stats, timestamp: Date.now() });
             return stats;
