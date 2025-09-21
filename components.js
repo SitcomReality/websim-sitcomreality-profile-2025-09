@@ -13,11 +13,12 @@ export class UIComponents {
         ).join('');
 
         card.innerHTML = `
+            ${project.thumbnail ? `<div class="project-thumb"><img src="${project.thumbnail}" alt="${project.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>` : ''}
             <div class="project-header">
                 <h3 class="project-title">${project.title}</h3>
             </div>
             <div class="project-tags">${tagsHTML}</div>
-            <p class="project-description">${project.description}</p>
+            <p class="project-description">${project.description || '—'}</p>
             <div class="project-stats">
                 <div class="project-stat">
                     <span class="project-stat-icon">♥</span>
@@ -51,9 +52,10 @@ export class UIComponents {
         ).join('');
 
         item.innerHTML = `
+            ${project.thumbnail ? `<img src="${project.thumbnail}" alt="${project.title}" loading="lazy" style="width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--accent-cyan)22;">` : ''}
             <div class="project-list-info">
                 <h3 class="project-list-title">${project.title}</h3>
-                <p class="project-list-description">${project.description}</p>
+                <p class="project-list-description">${project.description || '—'}</p>
                 <div class="project-tags">${tagsHTML}</div>
             </div>
             <div class="project-list-stats">
@@ -131,4 +133,3 @@ export class UIComponents {
         return num.toString();
     }
 }
-

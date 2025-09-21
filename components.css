@@ -167,3 +167,12 @@
     font-family: 'Space Mono', monospace;
 }
 
+.project-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid var(--accent-cyan)22;
+    margin-bottom: 1rem;
+}

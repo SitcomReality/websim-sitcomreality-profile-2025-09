@@ -71,13 +71,21 @@ export class WebsimAPI {
 
     normalizeProject(item) {
         const src = item.site || item.project || item;
+        const id = src.id || src.site_id || src.project_id;
+        const description =
+            src.description || src.desc || src.summary || src.prompt || src.meta?.description || item.description || '';
+        const likes =
+            src.likes ?? src.like_count ?? src.hearts ?? item.likes ?? item.metrics?.likes ?? 0;
+        const views =
+            src.views ?? src.view_count ?? src.impressions ?? item.views ?? item.metrics?.views ?? 0;
         return {
-            id: src.id || src.site_id || src.project_id,
+            id,
             title: src.title || src.name || '',
-            description: src.description || src.desc || '',
-            likes: src.likes ?? src.like_count ?? src.hearts ?? 0,
-            views: src.views ?? src.view_count ?? src.impressions ?? 0,
-            created_at: src.created_at || src.createdAt || src.created || null
+            description,
+            likes: Number(likes) || 0,
+            views: Number(views) || 0,
+            created_at: src.created_at || src.createdAt || src.created || null,
+            thumbnail: id ? `https://images.websim.com/v1/site/${id}/600` : null
         };
     }
 }
