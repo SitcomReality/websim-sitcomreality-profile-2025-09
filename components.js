@@ -40,7 +40,7 @@ export class UIComponents {
         `;
 
         card.addEventListener('click', () => {
-            window.open(`https://websim.com/c/${project.id}`, '_blank');
+            window.open(`https://websim.com/p/${project.id}`, '_blank');
         });
 
         return card;
@@ -76,7 +76,7 @@ export class UIComponents {
         `;
 
         item.addEventListener('click', () => {
-            window.open(`https://websim.com/c/${project.id}`, '_blank');
+            window.open(`https://websim.com/p/${project.id}`, '_blank');
         });
 
         return item;
@@ -122,7 +122,7 @@ export class UIComponents {
         featuredSection.querySelectorAll('.featured-card').forEach(card => {
             const projectId = card.dataset.projectId;
             card.addEventListener('click', () => {
-                window.open(`https://websim.com/c/${projectId}`, '_blank');
+                window.open(`https://websim.com/p/${projectId}`, '_blank');
             });
         });
         
