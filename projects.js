@@ -2,51 +2,20 @@ export class ProjectManager {
     constructor() {
         this.projects = new Map();
         this.featuredProjects = new Set();
-        this.placeholderPrefix = 'TEMP_PLACEHOLDER_';
-        
-        /* @tweakable array of 10 placeholder project configurations with tags and descriptions */
-        this.placeholderConfigs = [
-            { tags: ['Game', 'WIP'], featured: false, customDescription: 'A gaming experiment in progress' },
-            { tags: ['Tool', 'Audio'], featured: false, customDescription: 'Audio manipulation tool' },
-            { tags: ['Visual', 'Experiment'], featured: false, customDescription: 'Visual effects playground' },
-            { tags: ['Info', 'Finished'], featured: false, customDescription: 'Information visualization' },
-            { tags: ['Experiment', 'WIP'], featured: false, customDescription: 'Experimental interface' },
-            { tags: ['Game', 'Featured'], featured: true, customDescription: 'Featured interactive experience' },
-            { tags: ['Tool', 'Visual'], featured: false, customDescription: 'Visual editing utility' },
-            { tags: ['Audio', 'Experiment'], featured: false, customDescription: 'Sound exploration tool' },
-            { tags: ['Info', 'Tool'], featured: false, customDescription: 'Data processing utility' },
-            { tags: ['Game', 'Audio'], featured: false, customDescription: 'Audio-driven game' }
-        ];
-        
-        /* @tweakable array of 10 placeholder project IDs - change any 'TEMP_PLACEHOLDER_x' to a real project ID to make it active */
-        this.placeholderIds = [
-            'TEMP_PLACEHOLDER_0',
-            'TEMP_PLACEHOLDER_1',
-            'TEMP_PLACEHOLDER_2',
-            'TEMP_PLACEHOLDER_3',
-            'TEMP_PLACEHOLDER_4',
-            'TEMP_PLACEHOLDER_5',
-            'TEMP_PLACEHOLDER_6',
-            'TEMP_PLACEHOLDER_7',
-            'TEMP_PLACEHOLDER_8',
-            'TEMP_PLACEHOLDER_9'
-        ];
-        
         this.initializeProjects();
     }
 
     initializeProjects() {
-        // Add 10 temporary placeholder projects
-        this.placeholderConfigs.forEach((config, index) => {
-            /* @tweakable individual placeholder project ID - change this to a real project ID */
-            const projectId = this.placeholderIds[index] || `${this.placeholderPrefix}${index}`;
-            this.addProject(projectId, {
-                tags: config.tags,
-                featured: config.featured,
-                customDescription: config.customDescription,
-                internalNotes: 'Temporary placeholder - requires real project ID'
-            });
+        // Future projects will be added here
+        // Example structure for when projects are added:
+        /*
+        this.addProject('project-id-1', {
+            tags: ['Game', 'Finished'],
+            featured: true,
+            customDescription: 'Custom description override',
+            internalNotes: 'Internal notes for management'
         });
+        */
     }
 
     addProject(projectId, metadata) {
@@ -76,23 +45,16 @@ export class ProjectManager {
 
     getProjectsByTag(tag) {
         return Array.from(this.projects.values()).filter(project => 
-            project.tags.includes(tag) && !this.isPlaceholderProject(project.id)
+            project.tags.includes(tag)
         );
     }
 
     getFeaturedProjects() {
-        return Array.from(this.featuredProjects)
-            .map(id => this.projects.get(id))
-            .filter(project => !this.isPlaceholderProject(project.id));
+        return Array.from(this.featuredProjects).map(id => this.projects.get(id));
     }
 
     mergeWithAPIData(apiProjects) {
-        // Filter out placeholder projects from API data merge
-        const metadataProjects = Array.from(this.projects.entries())
-            .filter(([id]) => !this.isPlaceholderProject(id))
-            .map(([id, metadata]) => ({ id, ...metadata }));
-        
-        const merged = apiProjects.map(apiProject => {
+        return apiProjects.map(apiProject => {
             const metadata = this.projects.get(apiProject.id) || {};
             return {
                 ...apiProject,
@@ -102,18 +64,15 @@ export class ProjectManager {
                 description: metadata.customDescription || apiProject.description
             };
         });
-
-        return [...merged, ...metadataProjects];
     }
 
     filterProjects(projects, tag, viewType = 'all') {
-        // Filter out placeholder projects
-        let filtered = projects.filter(project => !this.isPlaceholderProject(project.id));
+        let filtered = projects;
 
         if (tag === 'featured') {
-            filtered = filtered.filter(project => project.featured);
+            filtered = projects.filter(project => project.featured);
         } else if (tag !== 'all') {
-            filtered = filtered.filter(project => 
+            filtered = projects.filter(project => 
                 project.tags.includes(tag)
             );
         }
@@ -124,15 +83,9 @@ export class ProjectManager {
     getAvailableTags() {
         const tags = new Set();
         this.projects.forEach(project => {
-            if (!this.isPlaceholderProject(project.id)) {
-                project.tags.forEach(tag => tags.add(tag));
-            }
+            project.tags.forEach(tag => tags.add(tag));
         });
         return Array.from(tags);
-    }
-
-    isPlaceholderProject(projectId) {
-        return typeof projectId === 'string' && projectId.startsWith(this.placeholderPrefix);
     }
 
     updateProjectMetadata(projectId, updates) {
@@ -164,3 +117,4 @@ export class ProjectManager {
         }
     }
 }
+
