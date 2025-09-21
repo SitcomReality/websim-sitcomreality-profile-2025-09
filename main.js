@@ -104,17 +104,33 @@ class SitcomRealityProfile {
             return;
         }
 
-        const elements = filteredProjects.map(project => {
+        // Add featured section at the top
+        const featuredSection = UIComponents.createFeaturedSection(filteredProjects);
+        if (featuredSection) {
+            grid.appendChild(featuredSection);
+        }
+
+        // Add regular project grid
+        const projectGrid = document.createElement('div');
+        projectGrid.className = 'regular-projects';
+        
+        const regularProjects = this.currentTag === 'featured' 
+            ? [] 
+            : filteredProjects.filter(p => !p.featured);
+
+        const elements = regularProjects.map(project => {
             const element = UIComponents.createProjectCard(project, this.currentView);
             this.animations.observeElement(element);
             return element;
         });
 
-        elements.forEach(element => grid.appendChild(element));
+        elements.forEach(element => projectGrid.appendChild(element));
         this.animations.staggerAnimation(elements, 50);
+        
+        grid.appendChild(projectGrid);
 
         // Add load more button if there are more projects
-        if (this.hasMore && filteredProjects.length > 0) {
+        if (this.hasMore && (regularProjects.length > 0 || this.currentTag === 'featured')) {
             this.addLoadMoreButton();
         }
     }

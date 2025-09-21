@@ -103,6 +103,50 @@ export class UIComponents {
         return empty;
     }
 
+    static createFeaturedSection(projects) {
+        const featuredSection = document.createElement('div');
+        featuredSection.className = 'featured-section';
+        
+        const featuredProjects = projects.filter(p => p.featured);
+        if (featuredProjects.length === 0) return null;
+
+        const featuredHTML = `
+            <div class="featured-header">
+                <div class="featured-icon">✨</div>
+                <h2 class="featured-title">Featured Curiosities</h2>
+                <div class="featured-subtitle">Hand-picked digital oddities from the multiverse</div>
+            </div>
+            <div class="featured-grid">
+                ${featuredProjects.map(project => this.createFeaturedCard(project)).join('')}
+            </div>
+        `;
+        
+        featuredSection.innerHTML = featuredHTML;
+        return featuredSection;
+    }
+
+    static createFeaturedCard(project) {
+        const tagsHTML = project.tags.map(tag => 
+            `<span class="project-tag tag-${tag}">${tag}</span>`
+        ).join('');
+
+        return `
+            <div class="featured-card" data-project-id="${project.id}">
+                ${project.thumbnail ? `<div class="featured-thumb"><img src="${project.thumbnail}" alt="${project.title}" loading="lazy"></div>` : ''}
+                <div class="featured-content">
+                    <h3 class="featured-card-title">${project.title}</h3>
+                    <p class="featured-card-description">${project.description || '—'}</p>
+                    <div class="featured-tags">${tagsHTML}</div>
+                    <div class="featured-stats">
+                        <span class="featured-stat">♥ ${project.likes || 0}</span>
+                        <span class="featured-stat">👁 ${project.views || 0}</span>
+                    </div>
+                </div>
+                <div class="featured-glow"></div>
+            </div>
+        `;
+    }
+
     static formatDate(dateString) {
         if (!dateString) return 'Unknown';
         const date = new Date(dateString);

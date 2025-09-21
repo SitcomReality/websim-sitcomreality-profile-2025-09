@@ -242,6 +242,13 @@ body {
     min-height: 400px;
 }
 
+.regular-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
 .carnival-banner-link {
     text-decoration: none;
     color: inherit;
