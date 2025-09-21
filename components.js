@@ -29,6 +29,10 @@ export class UIComponents {
                     <span>${project.views || 0}</span>
                 </div>
                 <div class="project-stat">
+                    <span class="project-stat-icon">💬</span>
+                    <span>${project.comments || 0}</span>
+                </div>
+                <div class="project-stat">
                     <span class="project-stat-icon">📅</span>
                     <span>${this.formatDate(project.created_at)}</span>
                 </div>
@@ -64,6 +68,9 @@ export class UIComponents {
                 </div>
                 <div class="project-stat">
                     <span>👁 ${project.views || 0}</span>
+                </div>
+                <div class="project-stat">
+                    <span>💬 ${project.comments || 0}</span>
                 </div>
             </div>
         `;

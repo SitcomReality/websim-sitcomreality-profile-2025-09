@@ -224,10 +224,16 @@ body {
     margin-bottom: 4rem;
 }
 
+.carnival-banner-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    margin-bottom: 3rem;
+}
+
 .carnival-banner {
     text-align: center;
     padding: 2rem;
-    margin-bottom: 3rem;
     background: linear-gradient(135deg, var(--accent-orange)22, var(--accent-yellow)22);
     border-radius: var(--border-radius);
     border: 2px dashed var(--accent-yellow);
@@ -311,4 +317,3 @@ body {
     border-top: 1px solid var(--accent-cyan)22;
     margin-top: 4rem;
 }
-
