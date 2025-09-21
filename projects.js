@@ -18,6 +18,20 @@ export class ProjectManager {
             { tags: ['Game', 'Audio'], featured: false, customDescription: 'Audio-driven game' }
         ];
         
+        /* @tweakable array of 10 placeholder project IDs - change any 'TEMP_PLACEHOLDER_x' to a real project ID to make it active */
+        this.placeholderIds = [
+            'TEMP_PLACEHOLDER_0',
+            'TEMP_PLACEHOLDER_1',
+            'TEMP_PLACEHOLDER_2',
+            'TEMP_PLACEHOLDER_3',
+            'TEMP_PLACEHOLDER_4',
+            'TEMP_PLACEHOLDER_5',
+            'TEMP_PLACEHOLDER_6',
+            'TEMP_PLACEHOLDER_7',
+            'TEMP_PLACEHOLDER_8',
+            'TEMP_PLACEHOLDER_9'
+        ];
+        
         this.initializeProjects();
     }
 
@@ -25,7 +39,7 @@ export class ProjectManager {
         // Add 10 temporary placeholder projects
         this.placeholderConfigs.forEach((config, index) => {
             /* @tweakable individual placeholder project ID - change this to a real project ID */
-            const projectId = `${this.placeholderPrefix}${index}`;
+            const projectId = this.placeholderIds[index] || `${this.placeholderPrefix}${index}`;
             this.addProject(projectId, {
                 tags: config.tags,
                 featured: config.featured,
