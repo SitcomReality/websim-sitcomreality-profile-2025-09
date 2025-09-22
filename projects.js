@@ -132,6 +132,15 @@ export class ProjectManager {
         this.addProject('tchzmun3py53ocig7sz_', {
             tags: ['Game', 'WIP']
         });
+
+        // Hidden projects - these will be filtered out
+        this.addProject('mt70rrciyjbt0wj_bser', {
+            tags: ['Hidden']
+        });
+        
+        this.addProject('l_d6_d7vmht62zs96ykd', {
+            tags: ['Hidden']
+        });
     }
 
     addProject(projectId, metadata) {
@@ -185,10 +194,16 @@ export class ProjectManager {
     filterProjects(projects, tag, viewType = 'all') {
         let filtered = projects;
 
+        // Filter out hidden projects first
+        filtered = projects.filter(project => 
+            !project.tags.includes('Hidden') && 
+            !project.metadata?.tags?.includes('Hidden')
+        );
+
         if (tag === 'featured') {
-            filtered = projects.filter(project => project.featured);
+            filtered = filtered.filter(project => project.featured);
         } else if (tag !== 'all') {
-            filtered = projects.filter(project => 
+            filtered = filtered.filter(project => 
                 project.tags.includes(tag)
             );
         }
