@@ -13,13 +13,23 @@ export class ProjectManager {
         });
         
         this.addProject('hufayh14hncvho6h7s5n', {
-            tags: ['Featured', 'Visual', 'WIP'],
-            featured: true
+            tags: ['Visual', 'WIP']
         });
         
         this.addProject('qmowqw8hiuovvdwd5o4i', {
             tags: ['Featured', 'Tool'],
             featured: true
+        });
+        
+        // Newly added featured project
+        this.addProject('ow70l9fbzi9iv1vf5s0q', {
+            tags: ['Game', 'Visual'],
+            featured: true
+        });
+        
+        // Newly added project
+        this.addProject('55tezmbc1toiwv9jbce_', {
+            tags: ['Game', 'Visual']
         });
         
         this.addProject('4anc6z111e5266_4oe0q', {
