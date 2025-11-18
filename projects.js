@@ -166,6 +166,15 @@ export class ProjectManager {
             tags: ['Game', 'Visual', 'WIP']
         });
 
+        // Added per latest request:
+        this.addProject('wz2jmwyygb8pt_nmewl8', {
+            tags: ['Game', 'Tool', 'WIP']
+        });
+
+        this.addProject('i3sn5akhcki_eg3lviyf', {
+            tags: ['Game', 'WIP']
+        });
+
         // Hidden projects - these will be filtered out
         this.addProject('mt70rrciyjbt0wj_bser', {
             tags: ['Hidden']
