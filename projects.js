@@ -157,6 +157,15 @@ export class ProjectManager {
             tags: ['Tool']
         });
 
+        // Newly requested additions
+        this.addProject('r_17f8c5vrjjk7m4kbik', {
+            tags: ['Game', 'WIP']
+        });
+
+        this.addProject('2uaxsexic62rvvns952u', {
+            tags: ['Game', 'Visual', 'WIP']
+        });
+
         // Hidden projects - these will be filtered out
         this.addProject('mt70rrciyjbt0wj_bser', {
             tags: ['Hidden']
