@@ -153,7 +153,7 @@ export class ProjectManager {
         });
 
         // New project added
-        this.addProject('i359cniwg5zk_uo6t5t3', {
+        this.addProject('i359cniwg5zk_uo6t3', {
             tags: ['Tool']
         });
 
@@ -172,6 +172,19 @@ export class ProjectManager {
         });
 
         this.addProject('i3sn5akhcki_eg3lviyf', {
+            tags: ['Game', 'WIP']
+        });
+
+        // New additions requested now:
+        this.addProject('t318glwcf0s88eoez7qz', {
+            tags: ['Game', 'Tool']
+        });
+
+        this.addProject('o_xu5ptsqaor_hzewe8_', {
+            tags: ['Game', 'WIP', 'Experiment']
+        });
+
+        this.addProject('3b8q45df8hiq7hhsbdd4', {
             tags: ['Game', 'WIP']
         });
 
