@@ -153,7 +153,7 @@ export class ProjectManager {
         });
 
         // New project added
-        this.addProject('i359cniwg5zk_uo6t3', {
+        this.addProject('i359cniwg5zk_uo6t5t3', {
             tags: ['Tool']
         });
 
