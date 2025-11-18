@@ -165,6 +165,36 @@ export class ProjectManager {
         this.addProject('l_d6_d7vmht62zs96ykd', {
             tags: ['Hidden']
         });
+
+        // Newly requested additions:
+        // r66bfg21ke07mnk5f_qb as Tool + Visual
+        this.addProject('r66bfg21ke07mnk5f_qb', {
+            tags: ['Tool', 'Visual']
+        });
+
+        // 5a99zzzr_en2z0umhatn as Game + WIP + Experiment
+        this.addProject('5a99zzzr_en2z0umhatn', {
+            tags: ['Game', 'WIP', 'Experiment']
+        });
+
+        // skxt3adf89291mrd4vsw as Game + WIP
+        this.addProject('skxt3adf89291mrd4vsw', {
+            tags: ['Game', 'WIP']
+        });
+
+        // 1u935fc9s9bgo6aqbqrt as Game + WIP + Experiment + Visual
+        this.addProject('1u935fc9s9bgo6aqbqrt', {
+            tags: ['Game', 'WIP', 'Experiment', 'Visual']
+        });
+
+        // Hide the two specified projects by marking them Hidden
+        this.addProject('1m6uxbkonzkhgu0_nao4', {
+            tags: ['Hidden']
+        });
+
+        this.addProject('g9uk8x6b8ejjfpqzcz05', {
+            tags: ['Hidden']
+        });
     }
 
     addProject(projectId, metadata) {
