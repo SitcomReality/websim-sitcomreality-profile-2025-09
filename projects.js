@@ -252,6 +252,20 @@ export class ProjectManager {
         this.addProject('qht4t7adma5ydqh9_dst', {
             tags: ['Game', 'WIP']
         });
+
+        // Add requested project (game + WIP)
+        this.addProject('kymw7t8zuhke38h7eplr', {
+            tags: ['Game', 'WIP']
+        });
+
+        // Add requested experiment projects
+        this.addProject('3i9q6jo60jfk40h1h5u8', {
+            tags: ['Experiment']
+        });
+
+        this.addProject('1mfe62kmyjm1yh923q5a', {
+            tags: ['Experiment']
+        });
     }
 
     addProject(projectId, metadata) {
