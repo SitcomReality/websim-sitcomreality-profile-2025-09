@@ -130,3 +130,8 @@
     gap: 0.3rem;
 }
 
+/* Hide featured section in list view */
+.projects-grid.list-view .featured-section,
+.list-view .featured-section {
+    display: none;
+}
