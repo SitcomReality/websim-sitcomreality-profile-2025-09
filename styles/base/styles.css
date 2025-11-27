@@ -1,16 +1,28 @@
 :root {
-    --primary-bg: #0a0a0a;
-    --secondary-bg: #1a1a1a;
-    --accent-cyan: #00ffff;
-    --accent-magenta: #ff00ff;
-    --accent-yellow: #ffff00;
-    --accent-orange: #ff6600;
-    --text-primary: #ffffff;
-    --text-secondary: #cccccc;
-    --text-muted: #888888;
+    /* Twilight Rainbow Palette */
+    --bg-body: #030305;
+    --bg-surface: #0a0a0f;
+    --bg-surface-hover: #12121a;
+    --bg-glass: rgba(10, 10, 15, 0.6);
+    
+    /* Vibrant OKLCH Accents */
+    --accent-magenta: oklch(0.65 0.3 330);
+    --accent-cyan: oklch(0.75 0.2 230);
+    --accent-yellow: oklch(0.85 0.2 90);
+    --accent-lime: oklch(0.8 0.25 140);
+    --accent-orange: oklch(0.7 0.25 40);
+    --accent-violet: oklch(0.6 0.25 290);
+    
+    --text-primary: #ededf0;
+    --text-secondary: #9494a0;
+    --text-muted: #505060;
+    
+    --border-light: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    
     --glow-radius: 20px;
-    --border-radius: 12px;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 8px; /* Tighter radius for elegance */
+    --transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 
 * {
@@ -21,9 +33,9 @@
 
 body {
     font-family: 'Cal Sans', 'Noto Sans', sans-serif;
-    background: var(--primary-bg);
+    background: var(--bg-body);
     color: var(--text-primary);
-    line-height: 1.6;
+    line-height: 1.5;
     overflow-x: hidden;
     position: relative;
     padding-top: 60px;
@@ -37,24 +49,19 @@ body {
     width: 100vw;
     height: 100vh;
     background: 
-        radial-gradient(circle at 20% 80%, var(--accent-magenta)33 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, var(--accent-cyan)33 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, var(--accent-yellow)33 0%, transparent 50%);
-    filter: blur(100px);
-    opacity: 0.1;
+        radial-gradient(circle at 10% 0%, oklch(0.2 0.1 290 / 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, oklch(0.2 0.1 230 / 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, oklch(0.2 0.1 330 / 0.2) 0%, transparent 60%);
     z-index: -1;
-    animation: cosmic-drift 30s ease-in-out infinite;
+    opacity: 1;
 }
 
 @keyframes cosmic-drift {
-    0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
-    25% { transform: translateX(-20px) translateY(-10px) rotate(1deg); }
-    50% { transform: translateX(20px) translateY(10px) rotate(-1deg); }
-    75% { transform: translateX(-10px) translateY(20px) rotate(0.5deg); }
+    /* Subtle shifting of the gradient stops or positions could go here, but static is elegant too */
 }
 
 .profile-title-image {
-    max-width: 300px;
+    max-width: 240px; /* Smaller, more elegant */
     width: 100%;
     height: auto;
     margin: 0 auto 1rem;
@@ -65,11 +72,10 @@ body {
 .profile-header {
     text-align: center;
     padding: 0.5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, var(--secondary-bg)88, transparent);
-    border-radius: var(--border-radius);
-    border: 1px solid var(--accent-cyan)44;
-    backdrop-filter: blur(10px);
+    margin-bottom: 2rem;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
     position: relative;
 }
 
@@ -80,21 +86,24 @@ body {
 }
 
 .profile-name {
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 600;
-    background: linear-gradient(45deg, var(--accent-cyan), var(--accent-magenta), var(--accent-yellow));
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, var(--accent-cyan), var(--text-primary), var(--accent-magenta));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 30px var(--accent-cyan)44;
+    margin-bottom: 0.25rem;
+    text-shadow: none;
 }
 
 .profile-tagline {
-    font-size: 1.2rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-    font-style: italic;
+    margin-bottom: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.02em;
 }
 
 .project-controls {
@@ -105,26 +114,28 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1rem;
-    background: rgba(26, 26, 26, 0.95);
-    border: 1px solid var(--accent-yellow)44;
-    border-bottom: 1px solid var(--accent-yellow)44;
-    backdrop-filter: blur(10px);
+    padding: 0.5rem 1.5rem;
+    background: rgba(3, 3, 5, 0.85);
+    border-bottom: 1px solid var(--border-light);
+    backdrop-filter: blur(12px);
     z-index: 100;
     flex-wrap: nowrap;
     margin-bottom: 0;
     border-radius: 0;
+    height: 60px;
 }
 
 .projects-container {
     padding: 0 1.5rem 4rem;
     margin-bottom: 0;
+    max-width: 1600px;
+    margin: 0 auto;
 }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
     min-height: 400px;
 }
 
@@ -139,10 +150,10 @@ body {
 }
 
 .loading-spinner {
-    width: 50px;
-    height: 50px;
-    border: 3px solid var(--accent-cyan)33;
-    border-top: 3px solid var(--accent-cyan);
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--border-light);
+    border-top: 2px solid var(--accent-cyan);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin: 0 auto 1rem;
@@ -161,11 +172,12 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.5rem 1rem;
-    background: rgba(26, 26, 26, 0.95);
-    border-top: 1px solid var(--accent-yellow)44;
-    backdrop-filter: blur(10px);
+    padding: 0.5rem 1.5rem;
+    background: rgba(3, 3, 5, 0.9);
+    border-top: 1px solid var(--border-light);
+    backdrop-filter: blur(12px);
     z-index: 100;
+    height: 50px;
 }
 
 .footer-logo {
@@ -175,13 +187,13 @@ body {
 }
 
 .follow-btn {
-    padding: 0.6rem 1.2rem;
-    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
-    border: none;
-    border-radius: 25px;
-    color: var(--primary-bg);
+    padding: 0.4rem 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: 99px;
+    color: var(--text-secondary);
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
@@ -189,8 +201,10 @@ body {
 }
 
 .follow-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 255, 255, 0.3);
+    transform: none;
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+    border-color: var(--accent-magenta);
 }
 
 .follow-btn.following {

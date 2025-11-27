@@ -49,26 +49,25 @@ export class UIComponents {
         item.className = 'project-list-item';
         item.dataset.projectId = project.id;
 
-        const tagsHTML = project.tags.slice(0, 3).map(tag => 
+        const tagsHTML = project.tags.slice(0, 4).map(tag => 
             `<span class="project-tag tag-${tag}">${tag}</span>`
         ).join('');
 
         item.innerHTML = `
-            ${project.thumbnail ? `<img src="${project.thumbnail}" alt="${project.title}" loading="lazy" style="width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--accent-cyan)22;">` : ''}
+            ${project.thumbnail ? `<img src="${project.thumbnail}" alt="${project.title}" loading="lazy" class="list-thumb">` : '<div class="list-thumb-placeholder"></div>'}
             <div class="project-list-info">
-                <h3 class="project-list-title">${project.title}</h3>
+                <div class="list-header">
+                    <h3 class="project-list-title">${project.title}</h3>
+                    <div class="project-tags mini">${tagsHTML}</div>
+                </div>
                 <p class="project-list-description">${project.description || '—'}</p>
-                <div class="project-tags">${tagsHTML}</div>
             </div>
             <div class="project-list-stats">
-                <div class="project-stat">
+                <div class="project-stat" title="Likes">
                     <span>♥ ${project.likes || 0}</span>
                 </div>
-                <div class="project-stat">
+                <div class="project-stat" title="Views">
                     <span>👁 ${project.views || 0}</span>
-                </div>
-                <div class="project-stat">
-                    <span>💬 ${project.comments || 0}</span>
                 </div>
             </div>
         `;

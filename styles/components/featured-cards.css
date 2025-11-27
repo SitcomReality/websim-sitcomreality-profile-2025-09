@@ -1,78 +1,47 @@
 /* Featured Section */
 .featured-section {
-    padding: 1.25rem;
-    background: linear-gradient(135deg, rgba(26, 26, 26, 0.85), rgba(10, 10, 10, 0.9));
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 0, 0.18);
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    border: none;
     position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(10px);
     width: 100%;
     grid-column: 1 / -1;
-}
-
-.featured-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-        rgba(255, 255, 0, 0.05) 0%, 
-        rgba(0, 255, 255, 0.05) 50%, 
-        rgba(255, 0, 255, 0.05) 100%);
-    opacity: 0.3;
-    z-index: -1;
+    margin-bottom: 2rem;
 }
 
 .featured-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.25rem;
 }
 
 .featured-card {
     position: relative;
-    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.95));
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 0, 0.3);
-    padding: 1.5rem;
+    background: var(--bg-surface);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-light);
+    padding: 0;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: var(--transition);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .featured-card:hover {
-    transform: translateY(-2px) scale(1.01);
-    border-color: rgba(255, 255, 0, 0.45);
-    box-shadow: 0 8px 22px rgba(255, 255, 0, 0.16);
-}
-
-.featured-glow {
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 255, 0, 0.1) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
-}
-
-.featured-card:hover .featured-glow {
-    opacity: 1;
+    transform: translateY(-4px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 10px 40px -10px oklch(0.75 0.2 230 / 0.15);
 }
 
 .featured-thumb {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
-    background: linear-gradient(135deg, #111, #222);
-    margin-bottom: 1rem;
-    border: 1px solid rgba(255, 255, 0, 0.2);
+    background: #000;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
 }
 
 .featured-thumb img {
@@ -80,29 +49,36 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s ease;
+    opacity: 0.9;
 }
 
 .featured-card:hover .featured-thumb img {
-    transform: scale(1.05);
+    transform: scale(1.03);
+    opacity: 1;
 }
 
 .featured-content {
+    padding: 1.25rem;
     position: relative;
     z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .featured-card-title {
-    font-size: 1.3rem;
-    font-weight: 500;
+    font-size: 1.25rem;
+    font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
 }
 
 .featured-card-description {
     color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.5;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -111,26 +87,33 @@
 
 .featured-tags {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
-    margin-bottom: 1rem;
+    margin-top: auto;
 }
 
 .featured-stats {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: var(--text-primary);
     font-family: 'Space Mono', monospace;
+    z-index: 2;
 }
 
-.featured-stat {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
+.featured-glow {
+    /* Removed for cleaner look */
+    display: none;
 }
 
-/* Hide featured section in list view */
 .projects-grid.list-view .featured-section,
 .list-view .featured-section {
     display: none;
