@@ -5,13 +5,13 @@
     --bg-surface-hover: #12121a;
     --bg-glass: rgba(10, 10, 15, 0.6);
     
-    /* Vibrant OKLCH Accents */
-    --accent-magenta: oklch(0.65 0.3 330);
-    --accent-cyan: oklch(0.75 0.2 230);
-    --accent-yellow: oklch(0.85 0.2 90);
-    --accent-lime: oklch(0.8 0.25 140);
-    --accent-orange: oklch(0.7 0.25 40);
-    --accent-violet: oklch(0.6 0.25 290);
+    /* Vibrant OKLCH Accents (fallback hex first, overridden by oklch in @supports) */
+    --accent-magenta: #ff66b2; /* fallback */
+    --accent-cyan: #00d1ff; /* fallback */
+    --accent-yellow: #ffe066; /* fallback */
+    --accent-lime: #a8ff6b; /* fallback */
+    --accent-orange: #ff9a33; /* fallback */
+    --accent-violet: #c48bff; /* fallback */
     
     --text-primary: #ededf0;
     --text-secondary: #9494a0;
@@ -23,6 +23,18 @@
     --glow-radius: 20px;
     --border-radius: 8px; /* Tighter radius for elegance */
     --transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* If the browser supports oklch colors, prefer the original OKLCH palette */
+@supports (color: oklch(0.65 0.3 330)) {
+    :root {
+        --accent-magenta: oklch(0.65 0.3 330);
+        --accent-cyan: oklch(0.75 0.2 230);
+        --accent-yellow: oklch(0.85 0.2 90);
+        --accent-lime: oklch(0.8 0.25 140);
+        --accent-orange: oklch(0.7 0.25 40);
+        --accent-violet: oklch(0.6 0.25 290);
+    }
 }
 
 * {
