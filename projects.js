@@ -266,6 +266,11 @@ export class ProjectManager {
         this.addProject('1mfe62kmyjm1yh923q5a', {
             tags: ['Experiment']
         });
+
+        // Newly requested: add project 3vf3hj9v_vuxp03b622p with Game + WIP
+        this.addProject('3vf3hj9v_vuxp03b622p', {
+            tags: ['Game', 'WIP']
+        });
     }
 
     addProject(projectId, metadata) {
