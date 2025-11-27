@@ -226,6 +226,19 @@ export class ProjectManager {
         this.addProject('g9uk8x6b8ejjfpqzcz05', {
             tags: ['Hidden']
         });
+
+        // Added per latest request: three new Game + WIP projects
+        this.addProject('kymw7t8zuhke38h7eplr', {
+            tags: ['Game', 'WIP']
+        });
+
+        this.addProject('6q9a_iygqigrb_t07v1c', {
+            tags: ['Game', 'WIP']
+        });
+
+        this.addProject('v423t1uiej4kh0_menlo', {
+            tags: ['Game', 'WIP']
+        });
     }
 
     addProject(projectId, metadata) {
