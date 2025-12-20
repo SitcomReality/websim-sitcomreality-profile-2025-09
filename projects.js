@@ -27,9 +27,10 @@ export class ProjectManager {
             featured: true
         });
         
-        // Newly added project
+        // Newly added project (now featured)
         this.addProject('55tezmbc1toiwv9jbce_', {
-            tags: ['Game', 'Visual']
+            tags: ['Featured', 'Game', 'Visual'],
+            featured: true
         });
         
         this.addProject('4anc6z111e5266_4oe0q', {
@@ -198,9 +199,10 @@ export class ProjectManager {
         });
 
         // Newly requested additions:
-        // r66bfg21ke07mnk5f_qb as Tool + Visual
+        // r66bfg21ke07mnk5f_qb as Tool + Visual (now featured)
         this.addProject('r66bfg21ke07mnk5f_qb', {
-            tags: ['Tool', 'Visual']
+            tags: ['Featured', 'Tool', 'Visual'],
+            featured: true
         });
 
         // 5a99zzzr_en2z0umhatn as Game + WIP + Experiment
@@ -213,9 +215,10 @@ export class ProjectManager {
             tags: ['Game', 'WIP']
         });
 
-        // 1u935fc9s9bgo6aqbqrt as Game + WIP + Experiment + Visual
+        // 1u935fc9s9bgo6aqbqrt as Game + WIP + Experiment + Visual (now featured)
         this.addProject('1u935fc9s9bgo6aqbqrt', {
-            tags: ['Game', 'WIP', 'Experiment', 'Visual']
+            tags: ['Featured', 'Game', 'WIP', 'Experiment', 'Visual'],
+            featured: true
         });
 
         // Hide the two specified projects by marking them Hidden
@@ -270,6 +273,18 @@ export class ProjectManager {
         // Newly requested: add project 3vf3hj9v_vuxp03b622p with Game + WIP
         this.addProject('3vf3hj9v_vuxp03b622p', {
             tags: ['Game', 'WIP']
+        });
+
+        // Added: mark 4vdz4o66161dvxm779it as featured
+        this.addProject('4vdz4o66161dvxm779it', {
+            tags: ['Featured', 'Game', 'Visual'],
+            featured: true
+        });
+
+        // Added new project as Game + Visual + WIP + Featured
+        this.addProject('2nqlg6lj0rpumh_7hymf', {
+            tags: ['Featured', 'Game', 'Visual', 'WIP'],
+            featured: true
         });
     }
 
